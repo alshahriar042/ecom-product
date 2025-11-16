@@ -1,0 +1,1010 @@
+name: Products
+description: |-
+
+  APIs for product management including CRUD operations, variants, and inventory
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/products
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List all products'
+      description: 'Retrieves a paginated list of all available products with optional filters.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      vendor_id:
+        custom: []
+        name: vendor_id
+        description: 'Filter products by vendor.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      search:
+        custom: []
+        name: search
+        description: 'Search products by name or description.'
+        required: false
+        example: laptop
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      min_price:
+        custom: []
+        name: min_price
+        description: 'numeric Filter products by minimum price.'
+        required: false
+        example: '100'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      max_price:
+        custom: []
+        name: max_price
+        description: 'numeric Filter products by maximum price.'
+        required: false
+        example: '1000'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Number of results per page. Default: 15.'
+        required: false
+        example: 20
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      vendor_id: 1
+      search: laptop
+      min_price: '100'
+      max_price: '1000'
+      per_page: 20
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "data": [
+              {
+                "id": 1,
+                "name": "Product Name",
+                "description": "Product description",
+                "base_price": 99.99,
+                "sku": "SKU001",
+                "vendor_id": 2,
+                "is_active": true
+              }
+            ],
+            "meta": {
+              "current_page": 1,
+              "last_page": 5,
+              "per_page": 15,
+              "total": 75
+            }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/products/search
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Search products'
+      description: 'Searches for products by name or description with optional filters.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      q:
+        custom: []
+        name: q
+        description: 'Search query. Minimum 2 characters.'
+        required: true
+        example: laptop
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      vendor_id:
+        custom: []
+        name: vendor_id
+        description: 'Filter by vendor.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      min_price:
+        custom: []
+        name: min_price
+        description: 'numeric Filter by minimum price.'
+        required: false
+        example: '100'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      max_price:
+        custom: []
+        name: max_price
+        description: 'numeric Filter by maximum price.'
+        required: false
+        example: '1000'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Results per page. Default: 15.'
+        required: false
+        example: 20
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      q: laptop
+      vendor_id: 1
+      min_price: '100'
+      max_price: '1000'
+      per_page: 20
+    bodyParameters:
+      q:
+        custom: []
+        name: q
+        description: 'Must be at least 2 characters.'
+        required: true
+        example: vmqeopfuudtdsufvyvddqamniihfqcoynlazghdtqtqxbajwbpilpmufinllwloauydlsmsjur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      q: vmqeopfuudtdsufvyvddqamniihfqcoynlazghdtqtqxbajwbpilpmufinllwloauydlsmsjur
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "data": [
+              {
+                "id": 1,
+                "name": "Gaming Laptop",
+                "base_price": 1299.99,
+                "vendor_id": 2
+              }
+            ],
+            "meta": {
+              "current_page": 1,
+              "last_page": 2,
+              "per_page": 15,
+              "total": 25
+            }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/products/{id}'
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get product details'
+      description: 'Retrieves detailed information about a specific product including variants and inventory.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The product ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "data": {
+              "id": 1,
+              "name": "Product Name",
+              "description": "Product description",
+              "base_price": 99.99,
+              "sku": "SKU001",
+              "vendor_id": 2,
+              "is_active": true,
+              "variants": [],
+              "inventory": {
+                "quantity": 100,
+                "reserved": 5
+              }
+            }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: |-
+          {
+            "error": "Not found",
+            "message": "Product not found"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/products
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create a new product'
+      description: |-
+        Creates a new product. Only admins and vendors can create products.
+        Admins can create products for any vendor, while vendors can only create their own.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'The product name.'
+        required: true
+        example: Laptop
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'optional Product description.'
+        required: false
+        example: 'A high-performance laptop'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      base_price:
+        custom: []
+        name: base_price
+        description: 'The base price of the product.'
+        required: true
+        example: '999.99'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      sku:
+        custom: []
+        name: sku
+        description: 'Unique stock keeping unit.'
+        required: true
+        example: LAPTOP-001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      is_active:
+        custom: []
+        name: is_active
+        description: 'optional Whether the product is active. Default: true.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      low_stock_threshold:
+        custom: []
+        name: low_stock_threshold
+        description: 'optional Threshold for low stock alerts.'
+        required: false
+        example: 10
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      vendor_id:
+        custom: []
+        name: vendor_id
+        description: 'optional (Admin only) The vendor ID. If not provided, uses authenticated user.'
+        required: false
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: Laptop
+      description: 'A high-performance laptop'
+      base_price: '999.99'
+      sku: LAPTOP-001
+      is_active: true
+      low_stock_threshold: 10
+      vendor_id: 17
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+            "message": "Product created successfully",
+            "data": {
+              "id": 1,
+              "name": "Laptop",
+              "base_price": 999.99,
+              "sku": "LAPTOP-001",
+              "vendor_id": 2,
+              "created_at": "2025-01-01T12:00:00Z"
+            }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "error": "Forbidden",
+            "message": "Customers cannot create products"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/v1/products/{id}'
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update a product'
+      description: 'Updates an existing product. Vendors can only update their own products, admins can update any product.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The product ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'optional The product name.'
+        required: false
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'optional Product description.'
+        required: false
+        example: 'Dolores dolorum amet iste laborum eius est dolor.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      base_price:
+        custom: []
+        name: base_price
+        description: 'optional The base price.'
+        required: false
+        example: consequatur
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      sku:
+        custom: []
+        name: sku
+        description: 'optional Unique stock keeping unit.'
+        required: false
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      is_active:
+        custom: []
+        name: is_active
+        description: 'optional Whether the product is active.'
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      low_stock_threshold:
+        custom: []
+        name: low_stock_threshold
+        description: 'optional Threshold for low stock alerts.'
+        required: false
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: consequatur
+      description: 'Dolores dolorum amet iste laborum eius est dolor.'
+      base_price: consequatur
+      sku: consequatur
+      is_active: false
+      low_stock_threshold: 17
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "message": "Product updated successfully",
+            "data": {
+              "id": 1,
+              "name": "Updated Laptop",
+              "base_price": 1099.99,
+              "sku": "LAPTOP-001",
+              "updated_at": "2025-01-01T12:30:00Z"
+            }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "error": "Forbidden",
+            "message": "You can only update your own products"
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: |-
+          {
+            "error": "Not found",
+            "message": "Product not found"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/products/{id}'
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete a product'
+      description: 'Deletes a product. Vendors can only delete their own products, admins can delete any product.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The product ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "message": "Product deleted successfully"
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "error": "Forbidden",
+            "message": "You can only delete your own products"
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 404
+        content: |-
+          {
+            "error": "Not found",
+            "message": "Product not found"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/products/{id}/inventory'
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update product inventory'
+      description: |-
+        Updates the inventory quantity for a product or specific variant.
+        Vendors can only update inventory for their own products.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The product ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      quantity:
+        custom: []
+        name: quantity
+        description: 'The quantity to set.'
+        required: true
+        example: 100
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      variant_id:
+        custom: []
+        name: variant_id
+        description: 'optional The product variant ID. If provided, updates variant inventory.'
+        required: false
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      quantity: 100
+      variant_id: 17
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "message": "Inventory updated successfully",
+            "data": {
+              "product_id": 1,
+              "quantity": 100,
+              "reserved": 5
+            }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "error": "Forbidden",
+            "message": "You can only update inventory for your own products"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/products/{id}/variants'
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the product.'
+        required: true
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: consequatur
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: vmqeopfuudtdsufvyvddq
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      sku:
+        custom: []
+        name: sku
+        description: ''
+        required: true
+        example: consequatur
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      price:
+        custom: []
+        name: price
+        description: 'Must be at least 0.'
+        required: true
+        example: 45
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      attributes:
+        custom: []
+        name: attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: vmqeopfuudtdsufvyvddq
+      sku: consequatur
+      price: 45
+      attributes: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/products/bulk-import
+    metadata:
+      custom: []
+      groupName: Products
+      groupDescription: |-
+
+        APIs for product management including CRUD operations, variants, and inventory
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Bulk import products'
+      description: 'Imports multiple products from a CSV file. Only admins and vendors can import products.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {JWT_TOKEN}'
+      Content-Type: multipart/form-data
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      file:
+        custom: []
+        name: file
+        description: 'CSV file with product data. Accepted formats: csv, txt.'
+        required: true
+        example: null
+        type: file
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      vendor_id:
+        custom: []
+        name: vendor_id
+        description: 'optional (Admin only) The vendor ID for imported products.'
+        required: false
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      vendor_id: 17
+    fileParameters:
+      file: null
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "message": "Bulk import completed",
+            "data": {
+              "created": 10,
+              "failed": 1,
+              "errors": [
+                {
+                  "row": 5,
+                  "message": "Duplicate SKU"
+                }
+              ]
+            }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "error": "Forbidden",
+            "message": "Customers cannot import products"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9'
+    controller: null
+    method: null
+    route: null
